@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Painel da Direção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <a href="painel.html" class="brand"><span class="dot"></span> Canal de Denúncias</a>
+  <nav>
+    <span id="nome-usuario" style="margin-right:18px;color:#E7EEEE;font-size:0.9rem;"></span>
+    <a href="#" id="link-sair">Sair</a>
+  </nav>
+</div>
+
+<div class="container wide">
+  <div class="top-actions">
+    <h1 style="margin:0;">Denúncias recebidas</h1>
+    <button class="btn btn-outline btn-small" id="btn-atualizar">Atualizar lista</button>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table id="tabela-denuncias">
+      <thead>
+        <tr>
+          <th>Nº</th>
+          <th>Data</th>
+          <th>Tipo</th>
+          <th>Local</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="corpo-tabela"></tbody>
+    </table>
+    <div id="vazio" class="empty-state" style="display:none;">Nenhuma denúncia registrada até o momento.</div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/painel.js"></script>
+</body>
+</html>

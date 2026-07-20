@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Consultar denúncia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="dot"></span> Canal de Denúncias</a>
+  <nav>
+    <a href="denuncia.html">Fazer denúncia</a>
+    <a href="login.html">Área da Direção</a>
+  </nav>
+</div>
+
+<div class="container">
+  <h1>Consultar denúncia</h1>
+  <p>Informe o código que você recebeu ao enviar sua denúncia.</p>
+
+  <form id="form-consulta" class="card">
+    <label>Código de acompanhamento</label>
+    <input type="text" id="input-codigo" placeholder="Ex: A7K9XQ2" maxlength="12" style="text-transform:uppercase;" required />
+    <p id="erro-consulta" class="field-error"></p>
+    <div style="margin-top:20px;">
+      <button type="submit" class="btn btn-primary btn-block">Consultar</button>
+    </div>
+  </form>
+
+  <div id="resultado" class="card" style="display:none;">
+    <h3>Status da denúncia <span id="codigo-mostrado"></span></h3>
+    <p class="hint">Tipo: <strong id="tipo-mostrado"></strong> · Enviada em <span id="data-mostrada"></span></p>
+
+    <div class="status-tracker" id="tracker"></div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/consultar.js"></script>
+</body>
+</html>

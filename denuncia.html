@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fazer uma denúncia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="dot"></span> Canal de Denúncias</a>
+  <nav>
+    <a href="consultar.html">Consultar denúncia</a>
+    <a href="login.html">Área da Direção</a>
+  </nav>
+</div>
+
+<div class="container">
+
+  <!-- FORMULÁRIO -->
+  <div id="area-formulario">
+    <h1>Fazer uma denúncia</h1>
+    <div class="notice">
+      Esta denúncia é <strong>anônima</strong>: não pedimos seu nome, e-mail ou
+      qualquer dado que te identifique. Denúncias falsas prejudicam colegas e a
+      credibilidade do sistema — preencha com fatos reais e o máximo de detalhes possível.
+    </div>
+
+    <form id="form-denuncia" class="card">
+
+      <div class="step-title"><span class="step-num">01</span><h3>Tipo e local</h3></div>
+
+      <label>O que aconteceu? <span class="req">*</span></label>
+      <select name="tipo_ocorrencia" required>
+        <option value="">Selecione...</option>
+        <option>Bullying</option>
+        <option>Cyberbullying</option>
+        <option>Agressão física</option>
+        <option>Agressão verbal</option>
+        <option>Racismo</option>
+        <option>Homofobia</option>
+        <option>Preconceito</option>
+        <option>Assédio</option>
+        <option>Vandalismo</option>
+        <option>Uso de drogas</option>
+        <option>Furto</option>
+        <option>Outro</option>
+      </select>
+
+      <label>Onde aconteceu? <span class="req">*</span></label>
+      <select name="local_ocorrencia" required>
+        <option value="">Selecione...</option>
+        <option>Sala de aula</option>
+        <option>Corredor</option>
+        <option>Banheiro</option>
+        <option>Pátio</option>
+        <option>Quadra</option>
+        <option>Cantina</option>
+        <option>Entrada/Saída da escola</option>
+        <option>Redes sociais</option>
+        <option>Outro</option>
+      </select>
+
+      <div class="step-title"><span class="step-num">02</span><h3>Quando aconteceu</h3></div>
+
+      <label>Data aproximada</label>
+      <input type="date" name="data_ocorrencia" />
+
+      <label>Horário aproximado</label>
+      <input type="text" name="horario_ocorrencia" placeholder="Ex: intervalo, 10h20, saída das aulas..." />
+
+      <label>Turma (opcional)</label>
+      <input type="text" name="turma" placeholder="Ex: 2º B" />
+
+      <div class="step-title"><span class="step-num">03</span><h3>O que aconteceu</h3></div>
+
+      <label>Descreva o que aconteceu <span class="req">*</span></label>
+      <p class="hint">Conte na ordem dos fatos, com o máximo de detalhes. Evite escrever só nomes soltos.</p>
+      <textarea name="descricao" required placeholder="Descreva a situação..."></textarea>
+
+      <label>Quem sofreu?</label>
+      <input type="text" name="vitima" placeholder="Nome, turma ou outra informação que ajude a identificar" />
+
+      <label>Quem praticou?</label>
+      <input type="text" name="praticante" placeholder="Se não souber, escreva 'não sei'" />
+
+      <div class="step-title"><span class="step-num">04</span><h3>Testemunhas e provas</h3></div>
+
+      <label>Existem testemunhas?</label>
+      <div class="radio-row">
+        <input type="radio" name="existem_testemunhas" value="true" id="test-sim">
+        <label for="test-sim" style="margin:0;font-weight:400;">Sim</label>
+        <input type="radio" name="existem_testemunhas" value="false" id="test-nao" checked style="margin-left:16px;">
+        <label for="test-nao" style="margin:0;font-weight:400;">Não</label>
+      </div>
+      <div id="campo-testemunhas" style="display:none;">
+        <label>Quem viu?</label>
+        <input type="text" name="testemunhas" placeholder="Nomes de quem presenciou" />
+      </div>
+
+      <label>Isso já aconteceu antes?</label>
+      <select name="frequencia">
+        <option value="primeira_vez">Foi a primeira vez</option>
+        <option value="ja_aconteceu">Já aconteceu outras vezes</option>
+        <option value="nao_sei" selected>Não sei</option>
+      </select>
+
+      <label>Provas (opcional)</label>
+      <p class="hint">Fotos, prints de conversas ou vídeos. Máximo 5 arquivos, 25MB cada.</p>
+      <input type="file" name="arquivos" multiple accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime" />
+
+      <div class="step-title"><span class="step-num">05</span><h3>Mais alguma informação?</h3></div>
+
+      <label>Gostaria de acrescentar algo? (opcional)</label>
+      <textarea name="informacoes_extra" placeholder="Qualquer detalhe adicional..."></textarea>
+
+      <fieldset>
+        <div class="checkbox-row">
+          <input type="checkbox" id="confirmacao" required>
+          <label for="confirmacao" style="margin:0;font-weight:400;">
+            Confirmo que as informações fornecidas são verdadeiras de acordo com meu
+            conhecimento e compreendo que denúncias falsas podem prejudicar outras pessoas.
+          </label>
+        </div>
+      </fieldset>
+
+      <p id="erro-form" class="field-error"></p>
+
+      <div style="margin-top:28px;">
+        <button type="submit" class="btn btn-primary btn-block" id="btn-enviar">Enviar denúncia</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- CONFIRMAÇÃO (aparece depois do envio) -->
+  <div id="area-sucesso" class="card" style="display:none; text-align:center;">
+    <h2>Sua denúncia foi registrada com sucesso</h2>
+    <p>Guarde este código para acompanhar o andamento do seu caso. Ele não será mostrado novamente.</p>
+    <div class="code-display">
+      <div class="code" id="codigo-gerado">-------</div>
+    </div>
+    <p class="hint">A direção poderá analisá-la juntamente com outras informações disponíveis. Obrigado por contribuir para um ambiente escolar mais seguro.</p>
+    <div class="hero-actions" style="margin-top:20px;">
+      <a href="consultar.html" class="btn btn-outline">Consultar status agora</a>
+      <a href="index.html" class="btn btn-secondary">Voltar ao início</a>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/denuncia.js"></script>
+</body>
+</html>
