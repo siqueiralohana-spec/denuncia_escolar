@@ -5,6 +5,8 @@
 //   por esses serviços.
 const { Pool } = require('pg');
 
+console.log('DATABASE_URL está definida?', !!process.env.DATABASE_URL);
+
 const pool = process.env.DATABASE_URL
   ? new Pool({
       connectionString: process.env.DATABASE_URL,
